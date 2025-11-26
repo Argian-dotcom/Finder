@@ -1,0 +1,234 @@
+--// SERVICES
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local RunService = game:GetService("RunService")
+local HttpService = game:GetService("HttpService")
+
+local player = Players.LocalPlayer
+local guiParent = player:WaitForChild("PlayerGui")
+
+--// FULL UPDATED BRAINROT LIST
+local brainrotList = {
+    ["La Vacca Saturno Saturnita"] = 300000,
+    ["Bisonte Giuppitere"] = 300000,
+    ["Karkerkar Kurkur"] = 300000,
+    ["Los Matteos"] = 300000,
+    ["Trenostruzzo Turbo 4000"] = 310000,
+    ["Jackorilla"] = 315000,
+    ["Sammyni Spyderini"] = 325000,
+    ["Torrtuginni Dragonfrutini"] = 350000,
+    ["Dul Dul Dul"] = 375000,
+    ["Blackhole Goat"] = 400000,
+    ["Chachechi"] = 400000,
+    ["Agarrini la Palini"] = 425000,
+    ["Los Spyderinis"] = 425000,
+    ["Fragola la la la"] = 450000,
+    ["Extinct Tralalero"] = 450000,
+    ["La Cucaracha"] = 475000,
+    ["Los Tralaleritos"] = 500000,
+    ["Los Tortus"] = 500000,
+    ["Zombie Tralala"] = 500000,
+    ["Vulturino Skeletono"] = 500000,
+    ["Boatito Auratito"] = 525000,
+    ["Guerriro Digitale"] = 550000,
+    ["Yess my examine"] = 575000,
+    ["La Karkerkar Combinasion"] = 600000,
+    ["Extinct Matteo"] = 625000,
+    ["Las Tralaleritas"] = 650000,
+    ["Pumpkini Spyderini"] = 650000,
+    ["Job Job Job Sahur"] = 700000,
+    ["Frankentteo"] = 750000,
+    ["Karker Sahur"] = 725000,
+    ["Las Vaquitas Saturnitas"] = 750000,
+    ["Los Karkeritos"] = 750000,
+    ["La Vacca Jacko Linterino"] = 850000,
+    ["Trickolino"] = 900000,
+    ["Graipuss Medussi"] = 1000000,
+    ["Perrito Burrito"] = 1000000,
+    ["1x1x1x1"] = 1100000,
+    ["Noo My Hotspot"] = 1500000,
+    ["Los Jobcitos"] = 1500000,
+    ["Noo my examine"] = 1700000,
+    ["La Sahur Combinasion"] = 2000000,
+    ["Telemorte"] = 2000000,
+    ["To to to Sahur"] = 2200000,
+    ["Pirulitoita Bicicleteira"] = 2500000,
+    ["Pot Hotspot"] = 2500000,
+    ["Horegini Boom"] = 2700000,
+    ["Quesadilla Crocodila"] = 3000000,
+    ["Pot Pumpkin"] = 3000000,
+    ["Chicleteira Bicicleteira"] = 3500000,
+    ["Quesadillo Vampiro"] = 3500000,
+    ["Chicleteirina Bicicleteirina"] = 4000000,
+    ["Burrito Bandito"] = 4000000,
+    ["Noo my Candy"] = 5000000,
+    ["Los Nooo My Hotspotsitos"] = 5000000,
+    ["Rang Ring Bus"] = 6000000,
+    ["Guest 666"] = 6600000,
+    ["Los Chicleteiras"] = 7000000,
+    ["67"] = 7500000,
+    ["La Grande Combinasion"] = 10000000,
+    ["Mariachi Corazoni"] = 12500000,
+    ["Los Combinasionas"] = 15000000,
+    ["Nuclearo Dinossauro"] = 15000000,
+    ["Tacorita Bicicleta"] = 16500000,
+    ["Las Sis"] = 17500000,
+    ["Los Hotspotsitos"] = 20000000,
+    ["Los Spooky Combinasionas"] = 20000000,
+    ["Money Money Puggy"] = 21000000,
+    ["Los Mobilis"] = 22000000,
+    ["Celularcini Viciosini"] = 22500000,
+    ["Los 67"] = 22500000,
+    ["La Extinct Grande"] = 23500000,
+    ["Los Bros"] = 24000000,
+    ["La Spooky Grande"] = 24500000,
+    ["Chillin Chili"] = 25000000,
+    ["Chipso and Queso"] = 25000000,
+    ["Mieteteira Bicicleteira"] = 26000000,
+    ["Tralaledon"] = 27500000,
+    ["Los Puggies"] = 30000000,
+    ["Esok Sekolah"] = 30000000,
+    ["Los Primos"] = 31000000,
+    ["Eviledon"] = 31500000,
+    ["Los Tacoritas"] = 32000000,
+    ["Tang Tang Keletang"] = 33500000,
+    ["Ketupat Kepat"] = 35000000,
+    ["La Taco Combinasion"] = 35000000,
+    ["Tictac Sahur"] = 37500000,
+    ["La Supreme Combination"] = 40000000,
+    ["Ketchuru and Masturu"] = 42500000,
+    ["Garama and Madundung"] = 50000000,
+    ["Spaghetti Tualetti"] = 60000000,
+    ["Los Spaghettis"] = 70000000,
+    ["Spooky and Pumpky"] = 80000000,
+    ["La Casa Boo"] = 100000000,
+    ["Fragrama and Chocrama"] = 100000000,
+    ["La Secret Combinasion"] = 125000000,
+    ["Burguro And Fryuro"] = 150000000,
+    ["Capitano Moby"] = 160000000,
+    ["Headless Horseman"] = 175000000,
+    ["Dragon Cannelloni"] = 175000000
+}
+
+-- JSON table to track detected Brainrots
+local detectedJson = {}
+
+--// GUI CREATION
+local screenGui = Instance.new("ScreenGui", guiParent)
+screenGui.Name = "BrainrotDetectorGui"
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 320, 0, 450)
+frame.Position = UDim2.new(0.5, -160, 0.4, -200)
+frame.Active = true
+frame.Draggable = true
+frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundColor3 = Color3.fromRGB(40,40,40)
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 22
+title.Text = "Secret Brainrot Detector"
+title.TextXAlignment = Enum.TextXAlignment.Center
+
+local closeBtn = Instance.new("TextButton", frame)
+closeBtn.Size = UDim2.new(0,30,0,30)
+closeBtn.Position = UDim2.new(1,-35,0,5)
+closeBtn.Text = "X"
+closeBtn.Font = Enum.Font.SourceSansBold
+closeBtn.TextColor3 = Color3.new(1,1,1)
+closeBtn.BackgroundColor3 = Color3.fromRGB(180,0,0)
+
+local miniBtn = Instance.new("TextButton", screenGui)
+miniBtn.Size = UDim2.new(0,50,0,30)
+miniBtn.Position = UDim2.new(0.02, 0, 0.8, 0)
+miniBtn.Text = "Show"
+miniBtn.Font = Enum.Font.SourceSansBold
+miniBtn.TextColor3 = Color3.new(1,1,1)
+miniBtn.BackgroundColor3 = Color3.fromRGB(0,150,255)
+miniBtn.Visible = false
+
+closeBtn.MouseButton1Click:Connect(function()
+    frame.Visible = false
+    miniBtn.Visible = true
+end)
+miniBtn.MouseButton1Click:Connect(function()
+    frame.Visible = true
+    miniBtn.Visible = false
+end)
+
+local scrolling = Instance.new("ScrollingFrame", frame)
+scrolling.Size = UDim2.new(1, -20, 1, -60)
+scrolling.Position = UDim2.new(0,10,0,50)
+scrolling.CanvasSize = UDim2.new(0,0,0,0)
+scrolling.ScrollBarThickness = 6
+
+local layout = Instance.new("UIListLayout", scrolling)
+layout.Padding = UDim.new(0,5)
+
+local displayed = {}
+
+-- Function to add a Brainrot
+local function addBrainrot(name, rate, jobId)
+    if not player or not player.Parent then return end
+    if displayed[name] then return end
+
+    -- Create frame
+    local box = Instance.new("Frame", scrolling)
+    box.Size = UDim2.new(1, -5, 0, 60)
+    box.BackgroundColor3 = Color3.fromRGB(35,35,35)
+
+    local nameLabel = Instance.new("TextLabel", box)
+    nameLabel.Size = UDim2.new(0.6,0,1,0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.TextColor3 = Color3.new(1,1,1)
+    nameLabel.Font = Enum.Font.SourceSans
+    nameLabel.TextSize = 18
+    nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+    nameLabel.Text = name .. " | " .. rate .. "/s"
+
+    local joinBtn = Instance.new("TextButton", box)
+    joinBtn.Size = UDim2.new(0.35, 0, 0.7, 0)
+    joinBtn.Position = UDim2.new(0.62, 0, 0.15, 0)
+    joinBtn.BackgroundColor3 = Color3.fromRGB(0,170,255)
+    joinBtn.TextColor3 = Color3.new(1,1,1)
+    joinBtn.Font = Enum.Font.SourceSansBold
+    joinBtn.TextSize = 18
+    joinBtn.Text = "Join"
+
+    joinBtn.MouseButton1Click:Connect(function()
+        if type(jobId) == "number" then
+            pcall(function()
+                TeleportService:Teleport(jobId, player)
+            end)
+        end
+    end)
+
+    displayed[name] = box
+    detectedJson[name] = tick() -- store detection timestamp
+    scrolling.CanvasSize = UDim2.new(0,0,0, layout.AbsoluteContentSize.Y)
+
+    -- Remove after 5 seconds visually, keep in JSON
+    delay(5, function()
+        if displayed[name] then
+            displayed[name]:Destroy()
+            displayed[name] = nil
+            scrolling.CanvasSize = UDim2.new(0,0,0, layout.AbsoluteContentSize.Y)
+        end
+    end)
+end
+
+-- Run detection
+RunService.Heartbeat:Connect(function()
+    if not player or not player.Parent then return end
+
+    for _, obj in pairs(workspace:GetDescendants()) do
+        local name = obj.Name
+        if brainrotList[name] then
+            local jobId = obj:GetAttribute and obj:GetAttribute("JobId")
+            addBrainrot(name, brainrotList[name], jobId)
+        end
+    end
+end)
